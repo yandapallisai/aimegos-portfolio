@@ -12,3 +12,7 @@ npm run dev
 ```
 
 Build: `npm run build`
+
+Live: https://yandapallisai.github.io/aimegos-portfolio/
+
+Deploy to GitHub Pages: `npm run deploy` (builds and pushes `dist/` to the `gh-pages` branch).
