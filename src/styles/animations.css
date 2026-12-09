@@ -1,0 +1,70 @@
+/* Ambient, CSS-only motion. Scroll-linked motion lives in ScrollController (GSAP). */
+
+@keyframes cue-drop {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.hero__cue-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: var(--gold-soft);
+  animation: cue-drop 2.2s var(--ease) infinite;
+}
+
+@keyframes grain-shift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3%, 2%);
+  }
+  40% {
+    transform: translate(2%, -3%);
+  }
+  60% {
+    transform: translate(-2%, -1%);
+  }
+  80% {
+    transform: translate(3%, 3%);
+  }
+}
+
+.grain {
+  animation: grain-shift 1.2s steps(5) infinite;
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 184, 92, 0.35), 0 10px 40px -10px rgba(232, 184, 92, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(232, 184, 92, 0), 0 10px 40px -10px rgba(232, 184, 92, 0.75);
+  }
+}
+
+.caption--brand .btn--gold {
+  animation: glow-pulse 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .grain {
+    animation: none;
+  }
+}
