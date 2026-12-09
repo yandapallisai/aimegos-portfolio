@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
-# Build the site and publish dist/ to the gh-pages branch (GitHub Pages).
+# Build the site into the repository root (index.html + assets/) and push main.
+# GitHub Pages serves main's root at https://yandapallisai.github.io/aimegos-portfolio/
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-REMOTE_URL="$(git remote get-url origin)"
+rm -rf assets index.html 404.html
 npm run build
-touch dist/.nojekyll
-cp dist/index.html dist/404.html
+cp index.html 404.html
+touch .nojekyll
 
-cd dist
-rm -rf .git
-git init -q
-git checkout -q -b gh-pages
-git add -A
-git commit -q -m "Deploy $(git -C .. rev-parse --short HEAD)"
-git push -f "$REMOTE_URL" gh-pages
-rm -rf .git
-echo "Deployed to gh-pages"
+git add index.html 404.html assets .nojekyll
+if git diff --cached --quiet; then
+  echo "Build unchanged; nothing to deploy"
+  exit 0
+fi
+git commit -q -m "Deploy site build"
+git push origin main
+echo "Deployed to main (GitHub Pages)"

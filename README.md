@@ -15,4 +15,6 @@ Build: `npm run build`
 
 Live: https://yandapallisai.github.io/aimegos-portfolio/
 
-Deploy to GitHub Pages: `npm run deploy` (builds and pushes `dist/` to the `gh-pages` branch).
+Deploy to GitHub Pages: `npm run deploy`. It builds into the repository root (`index.html`, `404.html`, `assets/`) and pushes `main`, which GitHub Pages serves.
+
+Project layout: the source HTML entry is `app/index.html`; the app code is in `src/`. The root `index.html` is a generated build file, so don't edit it by hand.
