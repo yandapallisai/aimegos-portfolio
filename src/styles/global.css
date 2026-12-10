@@ -1604,3 +1604,83 @@ main {
     padding: 26px 22px;
   }
 }
+
+/* ---------- Legibility over bright scenes ----------
+   Every text layer sits on its own soft dark pool and carries a layered
+   shadow, so it stays readable however bright the 3D scene behind it gets. */
+
+.caption {
+  isolation: isolate;
+}
+
+.caption__scrim,
+.hero__scrim {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.caption__scrim {
+  inset: -30% -22%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(4, 5, 7, 0.82) 0%,
+    rgba(4, 5, 7, 0.68) 45%,
+    rgba(4, 5, 7, 0.32) 75%,
+    rgba(4, 5, 7, 0) 100%
+  );
+}
+
+.hero {
+  isolation: isolate;
+}
+
+.hero__scrim {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 85%, rgba(4, 5, 7, 0.85), rgba(4, 5, 7, 0) 75%),
+    linear-gradient(to top, rgba(4, 5, 7, 0.75), rgba(4, 5, 7, 0) 60%);
+}
+
+.caption__title,
+.hero__title {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.9),
+    0 2px 14px rgba(0, 0, 0, 0.75),
+    0 4px 40px rgba(0, 0, 0, 0.6);
+}
+
+.caption__body,
+.hero__body {
+  color: rgba(244, 240, 232, 0.86);
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.95),
+    0 0 18px rgba(0, 0, 0, 0.8);
+}
+
+.caption .eyebrow,
+.hero .eyebrow,
+.hero__cue,
+.hud__label,
+.nav__link,
+.nav__brand {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.95),
+    0 0 12px rgba(0, 0, 0, 0.8);
+}
+
+.nav {
+  background: linear-gradient(to bottom, rgba(7, 8, 11, 0.88), rgba(7, 8, 11, 0.45) 60%, transparent);
+}
+
+.nav--solid {
+  background: rgba(7, 8, 11, 0.86);
+}
+
+@media (max-width: 640px) {
+  .caption__scrim {
+    inset: -18% -12%;
+    background: radial-gradient(closest-side, rgba(4, 5, 7, 0.86), rgba(4, 5, 7, 0.6) 60%, rgba(4, 5, 7, 0) 100%);
+  }
+}

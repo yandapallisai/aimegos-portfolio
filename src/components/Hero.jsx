@@ -10,6 +10,7 @@ export default function Hero() {
   };
   return (
     <div className="hero" data-hero>
+      <span className="hero__scrim" aria-hidden="true" />
       <p className="eyebrow hero__eyebrow" data-hero-item>
         {HERO.eyebrow}
       </p>

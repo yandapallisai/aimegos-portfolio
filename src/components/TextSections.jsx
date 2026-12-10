@@ -18,6 +18,7 @@ export default function TextSections() {
     <div className="captions">
       {STORY.map((s, i) => (
         <article key={i} className={`caption caption--${s.align}`} data-scene={i + 1}>
+          <span className="caption__scrim" data-scrim aria-hidden="true" />
           <p className="eyebrow" data-kicker>
             {s.kicker}
           </p>
@@ -31,6 +32,7 @@ export default function TextSections() {
       ))}
 
       <article className="caption caption--brand" data-scene="6">
+        <span className="caption__scrim" data-scrim aria-hidden="true" />
         <p className="eyebrow" data-kicker>
           {BRAND_SCENE.kicker}
         </p>

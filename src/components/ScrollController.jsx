@@ -33,6 +33,7 @@ export default function ScrollController({ profile }) {
         autoAlpha: 0,
         y: 18,
       });
+      gsap.set('[data-scrim]', { autoAlpha: 0 });
       gsap.set('[data-logo]', { autoAlpha: 0, scale: 0.92, '--sweep': '-60%', letterSpacing: '0.4em' });
 
       const tl = gsap.timeline({
@@ -48,6 +49,7 @@ export default function ScrollController({ profile }) {
       const showCaption = (n, at, until) => {
         const sel = `[data-scene="${n}"]`;
         tl.set(sel, { autoAlpha: 1 }, at);
+        tl.to(`${sel} [data-scrim]`, { autoAlpha: 1, duration: 1.2, ease: 'power1.out' }, at - 0.4);
         tl.to(`${sel} [data-kicker]`, { autoAlpha: 1, y: 0, duration: 1.2 }, at);
         tl.to(`${sel} .word__inner`, { yPercent: 0, duration: 1.8, stagger: 0.18, ease: 'power3.out' }, at + 0.3);
         tl.to(`${sel} [data-body]`, { autoAlpha: 1, y: 0, duration: 1.4 }, at + 1.6);
