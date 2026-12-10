@@ -29,7 +29,7 @@ export default function ScrollController({ profile }) {
       // Captions start hidden.
       gsap.set('[data-scene]', { autoAlpha: 0 });
       gsap.set('[data-scene] .word__inner', { yPercent: 115 });
-      gsap.set('[data-scene] [data-kicker], [data-scene] [data-body], [data-scene] [data-teaser], [data-cta]', {
+      gsap.set('[data-scene] [data-kicker], [data-scene] [data-body], [data-cta]', {
         autoAlpha: 0,
         y: 18,
       });
@@ -66,7 +66,6 @@ export default function ScrollController({ profile }) {
 
       // SCENE 1 — complexity -> the maze dissolves into golden particles
       showCaption(1, 3, 15.5);
-      tl.to('[data-scene="1"] [data-teaser]', { autoAlpha: 1, y: 0, duration: 1.4 }, 11.5);
       tl.to(story, { dissolve: 1, duration: 7, ease: 'power1.inOut' }, 14);
 
       // SCENE 2 — particles converge, one spark ignites, the AI core expands

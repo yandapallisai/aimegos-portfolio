@@ -1,6 +1,13 @@
 import { useState } from 'react';
 import Logo from './Logo';
 import { scrollToTarget } from '../utils/scroll';
+import { CONTACT, FOOTER, LINKS } from '../content/siteContent';
+
+const SOCIALS = [
+  { label: 'LinkedIn', href: LINKS.linkedin },
+  { label: 'Instagram', href: LINKS.instagram },
+  { label: 'X', href: LINKS.x },
+];
 
 export default function ContactSection() {
   const [sent, setSent] = useState(false);
@@ -15,21 +22,26 @@ export default function ContactSection() {
     <section className="section contact" id="contact">
       <div className="section__inner contact__grid">
         <div data-reveal>
-          <p className="eyebrow">Contact</p>
-          <h2 className="section__title">
-            Let’s build a better way of working — <span className="gold">together.</span>
-          </h2>
-          <p className="contact__lead">
-            Tell us where complexity slows your business down. We’ll help you find where AI can make the biggest,
-            most human difference.
-          </p>
+          <p className="eyebrow">{CONTACT.eyebrow}</p>
+          <h2 className="section__title section__title--md">{CONTACT.title}</h2>
+          <div className="contact__next">
+            <h3>{CONTACT.nextTitle}</h3>
+            <p>{CONTACT.next}</p>
+          </div>
+          <div className="socials">
+            {SOCIALS.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
+                {s.label}
+              </a>
+            ))}
+          </div>
         </div>
 
         <form className="contact__form" onSubmit={onSubmit} data-reveal>
           {sent ? (
             <div className="contact__thanks" role="status">
               <h3>Thank you.</h3>
-              <p>Your message is on its way. We’ll be in touch shortly.</p>
+              <p>{CONTACT.next}</p>
             </div>
           ) : (
             <>
@@ -50,7 +62,7 @@ export default function ContactSection() {
                 <label htmlFor="message">How can we help?</label>
               </div>
               <button type="submit" className="btn btn--gold">
-                Start the conversation
+                {CONTACT.submit}
               </button>
             </>
           )}
@@ -58,23 +70,43 @@ export default function ContactSection() {
       </div>
 
       <footer className="footer">
-        <Logo size={26} />
-        <p>Where human potential meets AI.</p>
-        <nav aria-label="Footer">
-          {['about', 'solutions', 'services', 'contact'].map((id) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToTarget(id);
-              }}
-            >
-              {id[0].toUpperCase() + id.slice(1)}
+        <div className="footer__brand">
+          <Logo size={26} />
+          <p>{FOOTER.tagline}</p>
+          <p className="footer__owned">{FOOTER.owned}</p>
+          <p className="footer__note">{FOOTER.inclusion}</p>
+        </div>
+        <div className="footer__col">
+          <h4>Quick Links</h4>
+          <a href={LINKS.terms} target="_blank" rel="noopener noreferrer">
+            Legals Terms &amp; Conditions
+          </a>
+          <a href={LINKS.privacy} target="_blank" rel="noopener noreferrer">
+            Privacy Policy
+          </a>
+          <a href={LINKS.cookies} target="_blank" rel="noopener noreferrer">
+            Cookie Policy
+          </a>
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToTarget('contact');
+            }}
+          >
+            Contact Us
+          </a>
+        </div>
+        <div className="footer__col">
+          <h4>Get Social</h4>
+          <p className="footer__note">{FOOTER.subscribe}</p>
+          {SOCIALS.map((s) => (
+            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
+              {s.label}
             </a>
           ))}
-        </nav>
-        <small>© {new Date().getFullYear()} AiMegos. All rights reserved.</small>
+        </div>
+        <small>© aimegos All rights reserved.</small>
       </footer>
     </section>
   );

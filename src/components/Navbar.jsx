@@ -4,10 +4,10 @@ import { scrollToTarget } from '../utils/scroll';
 
 const LINKS = [
   { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'solutions', label: 'Solutions' },
   { id: 'services', label: 'Services' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'how-we-work', label: 'How we work' },
+  { id: 'about', label: 'About' },
+  { id: 'faq', label: 'FAQ' },
 ];
 
 export default function Navbar() {
@@ -16,7 +16,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      const content = document.getElementById('about');
+      const content = document.getElementById('what-we-do');
       setSolid(content ? content.getBoundingClientRect().top < 80 : false);
     };
     onScroll();
@@ -50,7 +50,7 @@ export default function Navbar() {
         ))}
       </nav>
       <a href="#contact" className="btn btn--ghost nav__cta" onClick={go('contact')}>
-        Get Started
+        Contact
       </a>
       <button
         type="button"
@@ -70,7 +70,7 @@ export default function Navbar() {
           </a>
         ))}
         <a href="#contact" className="btn btn--gold" onClick={go('contact')} tabIndex={open ? 0 : -1}>
-          Get Started
+          Contact
         </a>
       </div>
     </header>

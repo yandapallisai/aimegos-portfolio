@@ -4,9 +4,12 @@ import ScrollController from './components/ScrollController';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import TextSections from './components/TextSections';
-import AboutSection from './components/AboutSection';
-import SolutionsSection from './components/SolutionsSection';
+import WhatWeDoSection from './components/WhatWeDoSection';
 import ServicesSection from './components/ServicesSection';
+import DiagnosticSection from './components/DiagnosticSection';
+import HowWeWorkSection from './components/HowWeWorkSection';
+import AboutSection from './components/AboutSection';
+import FaqSection from './components/FaqSection';
 import ContactSection from './components/ContactSection';
 
 export default function App() {
@@ -28,9 +31,12 @@ export default function App() {
         </section>
 
         <div className="content">
-          <AboutSection />
-          <SolutionsSection />
+          <WhatWeDoSection />
           <ServicesSection />
+          <DiagnosticSection />
+          <HowWeWorkSection />
+          <AboutSection />
+          <FaqSection />
           <ContactSection />
         </div>
       </main>
