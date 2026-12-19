@@ -60,6 +60,8 @@ export default function CameraRig({ reducedMotion = false }) {
   useFrame((state, dt) => {
     const t = story.t;
     const path = MAZE.cameraPath;
+    // Look about one corridor cell ahead, whatever the route's length.
+    const ahead = Math.min(0.5, 2.4 / path.getLength());
     let mazeWeight = 0;
 
     if (t < DIVE_END) {
@@ -69,7 +71,7 @@ export default function CameraRig({ reducedMotion = false }) {
       const start = path.getPointAt(0);
       const xz = smooth(seg(u, 0, 0.8));
       tmp.pos.set(lerp(AERIAL.pos.x, start.x, xz), lerp(AERIAL.pos.y, start.y, u ** 1.7), lerp(AERIAL.pos.z, start.z, xz));
-      path.getPointAt(0.04, tmp.a);
+      path.getPointAt(ahead * 0.8, tmp.a);
       tmp.look.lerpVectors(AERIAL.look, tmp.a, smooth(seg(u, 0.3, 1)));
       // Slow drift while the visitor is still on the opening frame.
       const drift = state.clock.elapsedTime * 0.05;
@@ -78,7 +80,7 @@ export default function CameraRig({ reducedMotion = false }) {
     } else if (t < PATH_END) {
       const u = smooth(seg(t, DIVE_END, PATH_END)) * 0.999;
       path.getPointAt(u, tmp.pos);
-      path.getPointAt(Math.min(u + 0.05, 1), tmp.a);
+      path.getPointAt(Math.min(u + ahead, 1), tmp.a);
       tmp.look.lerpVectors(tmp.a, SILHOUETTE, smooth(seg(u, 0.75, 1)));
       tmp.look.y = lerp(tmp.look.y, SILHOUETTE.y, 0.3);
       mazeWeight = 1;

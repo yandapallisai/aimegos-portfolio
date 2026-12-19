@@ -139,6 +139,7 @@ function DataCubes() {
 
   useFrame((state) => {
     const t = state.clock.elapsedTime;
+    const cam = state.camera.position;
     const fade = story.intro * (1 - clamp01(story.dissolve * 1.4));
     ref.current.visible = fade > 0.001;
     if (!ref.current.visible) return;
@@ -146,7 +147,9 @@ function DataCubes() {
       const o = Math.sin(t * c.speed + c.phase) * c.amp;
       dummy.position.set(c.x + (c.axis === 0 ? o : 0), c.y + (c.axis === 1 ? o * 0.4 : 0), c.z + (c.axis === 2 ? o : 0));
       dummy.rotation.set(t * c.spin, t * c.spin * 0.7, 0);
-      dummy.scale.setScalar(c.size * fade);
+      // Cubes shrink out of the camera's way so none ever fills the lens.
+      const near = clamp01((dummy.position.distanceTo(cam) - 1.2) / 1.8);
+      dummy.scale.setScalar(Math.max(0.0001, c.size * fade * near));
       dummy.updateMatrix();
       ref.current.setMatrixAt(i, dummy.matrix);
     });

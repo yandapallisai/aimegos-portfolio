@@ -138,9 +138,9 @@ function build() {
   });
 
   const route = bfs(maze, MAZE_COLS, MAZE_ROWS, [0, MAZE_ROWS - 1], centre);
-  // Fly only the final stretch of the route: long enough to feel lost,
-  // short enough to stay comfortable while scrolling.
-  const tail = route.slice(Math.max(0, route.length - 20), route.length - 1);
+  // Fly only the last few cells of the route: a short run past two or three
+  // walls, so the figure in the centre (and the next caption) arrives quickly.
+  const tail = route.slice(Math.max(0, route.length - 6), route.length - 1);
   const pathPoints = tail.map(([c, r]) => {
     const [x, z] = cellToWorld(c, r);
     return new THREE.Vector3(x, EYE_Y, z);

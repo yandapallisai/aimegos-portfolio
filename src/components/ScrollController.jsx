@@ -3,6 +3,20 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { story, STORY_LENGTH, sceneIndexAt } from '../utils/story';
 
+// The maze flight (story time 5–18) now covers only a few cells, so it gets half
+// the scroll it used to; everything after it moves earlier by the time saved.
+// Story time (what the 3D scene reads) is unchanged; only scroll position is remapped.
+const SQUEEZE_FROM = 5;
+const SQUEEZE_TO = 18;
+const SQUEEZE = 0.5;
+const SAVED = (SQUEEZE_TO - SQUEEZE_FROM) * (1 - SQUEEZE);
+const T = (x) => {
+  if (x <= SQUEEZE_FROM) return x;
+  if (x <= SQUEEZE_TO) return SQUEEZE_FROM + (x - SQUEEZE_FROM) * SQUEEZE;
+  return x - SAVED;
+};
+const TIMELINE_LENGTH = T(STORY_LENGTH);
+
 gsap.registerPlugin(ScrollTrigger);
 
 // The conductor. One GSAP master timeline, scrubbed by ScrollTrigger across the
@@ -61,58 +75,60 @@ export default function ScrollController({ profile }) {
       };
 
       // Master clock: the camera path reads story.t.
-      tl.to(story, { t: STORY_LENGTH, duration: STORY_LENGTH, ease: 'none' }, 0);
+      tl.to(story, { t: SQUEEZE_FROM, duration: T(SQUEEZE_FROM), ease: 'none' }, 0);
+      tl.to(story, { t: SQUEEZE_TO, duration: T(SQUEEZE_TO) - T(SQUEEZE_FROM), ease: 'none' }, T(SQUEEZE_FROM));
+      tl.to(story, { t: STORY_LENGTH, duration: TIMELINE_LENGTH - T(SQUEEZE_TO), ease: 'none' }, T(SQUEEZE_TO));
 
       // Opening frame leaves as soon as the journey starts.
       tl.to('[data-hero]', { autoAlpha: 0, y: -50, filter: 'blur(8px)', duration: 2.5, ease: 'power2.in' }, 0.4);
 
       // SCENE 1 — complexity -> the maze dissolves into golden particles
-      showCaption(1, 3, 15.5);
-      tl.to(story, { dissolve: 1, duration: 7, ease: 'power1.inOut' }, 14);
+      showCaption(1, T(3), T(15.5));
+      tl.to(story, { dissolve: 1, duration: 5, ease: 'power1.inOut' }, T(14));
 
       // SCENE 2 — particles converge, one spark ignites, the AI core expands
-      tl.to(story, { morph: 1, duration: 6, ease: 'power2.inOut' }, 18);
-      tl.to(story, { spark: 1, duration: 3, ease: 'power2.out' }, 22.5);
-      tl.to(story, { coreGrow: 1, duration: 6, ease: 'power3.inOut' }, 25.5);
-      tl.to(story, { rings: 1, duration: 5 }, 28.5);
-      showCaption(2, 21.5, 34);
+      tl.to(story, { morph: 1, duration: 6, ease: 'power2.inOut' }, T(18));
+      tl.to(story, { spark: 1, duration: 3, ease: 'power2.out' }, T(22.5));
+      tl.to(story, { coreGrow: 1, duration: 6, ease: 'power3.inOut' }, T(25.5));
+      tl.to(story, { rings: 1, duration: 5 }, T(28.5));
+      showCaption(2, T(21.5), T(34));
 
       // SCENE 3 — a human emerges, both move together, the network forms
-      tl.to(story, { morph: 2, duration: 6, ease: 'power2.inOut' }, 36);
-      tl.to(story, { human: 1, duration: 6 }, 36);
-      tl.to(story, { approach: 1, duration: 5 }, 41.5);
-      tl.to(story, { connect: 1, duration: 5 }, 45);
-      tl.to(story, { neural: 1, duration: 6, ease: 'power1.inOut' }, 48);
-      showCaption(3, 38.5, 53);
+      tl.to(story, { morph: 2, duration: 6, ease: 'power2.inOut' }, T(36));
+      tl.to(story, { human: 1, duration: 6 }, T(36));
+      tl.to(story, { approach: 1, duration: 5 }, T(41.5));
+      tl.to(story, { connect: 1, duration: 5 }, T(45));
+      tl.to(story, { neural: 1, duration: 6, ease: 'power1.inOut' }, T(48));
+      showCaption(3, T(38.5), T(53));
 
       // SCENE 4 — nodes become workflow panels that align and light up in sequence
-      tl.to(story, { morph: 3, duration: 6, ease: 'power2.inOut' }, 55);
-      tl.to(story, { workflow: 1, duration: 6 }, 55);
-      tl.to(story, { align: 1, duration: 5 }, 59);
-      tl.to(story, { flow: 1, duration: 9, ease: 'none' }, 63);
-      showCaption(4, 59, 70.5);
+      tl.to(story, { morph: 3, duration: 6, ease: 'power2.inOut' }, T(55));
+      tl.to(story, { workflow: 1, duration: 6 }, T(55));
+      tl.to(story, { align: 1, duration: 5 }, T(59));
+      tl.to(story, { flow: 1, duration: 9, ease: 'none' }, T(63));
+      showCaption(4, T(59), T(70.5));
 
       // SCENE 5 — the ecosystem forms and the camera pulls back
-      tl.to(story, { morph: 4, duration: 6, ease: 'power2.inOut' }, 72);
-      tl.to(story, { eco: 1, duration: 6 }, 72);
-      tl.to(story, { pull: 1, duration: 10, ease: 'power1.inOut' }, 76);
-      showCaption(5, 75, 85);
+      tl.to(story, { morph: 4, duration: 6, ease: 'power2.inOut' }, T(72));
+      tl.to(story, { eco: 1, duration: 6 }, T(72));
+      tl.to(story, { pull: 1, duration: 10, ease: 'power1.inOut' }, T(76));
+      showCaption(5, T(75), T(85));
 
       // SCENE 6 — everything converges into the AiMegos brand structure
-      tl.to(story, { morph: 5, duration: 6, ease: 'power2.inOut' }, 86);
-      tl.to(story, { final: 1, duration: 6 }, 86);
-      tl.to(story, { logo: 1, duration: 5, ease: 'power1.inOut' }, 92);
-      showCaption(6, 90.5, null);
-      tl.to('[data-logo]', { autoAlpha: 1, scale: 1, letterSpacing: '0.02em', duration: 3, ease: 'power3.out' }, 92);
-      tl.to('[data-logo]', { '--sweep': '160%', duration: 4, ease: 'power1.inOut' }, 93);
-      tl.to('[data-cta]', { autoAlpha: 1, y: 0, duration: 2 }, 96);
+      tl.to(story, { morph: 5, duration: 6, ease: 'power2.inOut' }, T(86));
+      tl.to(story, { final: 1, duration: 6 }, T(86));
+      tl.to(story, { logo: 1, duration: 5, ease: 'power1.inOut' }, T(92));
+      showCaption(6, T(90.5), null);
+      tl.to('[data-logo]', { autoAlpha: 1, scale: 1, letterSpacing: '0.02em', duration: 3, ease: 'power3.out' }, T(92));
+      tl.to('[data-logo]', { '--sweep': '160%', duration: 4, ease: 'power1.inOut' }, T(93));
+      tl.to('[data-cta]', { autoAlpha: 1, y: 0, duration: 2 }, T(96));
 
       // HUD: progress fill + active scene marker (direct DOM writes, no React state).
       const dots = gsap.utils.toArray('[data-hud-dot]');
       let active = -1;
-      tl.to('[data-hud-fill]', { scaleY: 1, duration: STORY_LENGTH, ease: 'none' }, 0);
+      tl.to('[data-hud-fill]', { scaleY: 1, duration: TIMELINE_LENGTH, ease: 'none' }, 0);
       tl.eventCallback('onUpdate', () => {
-        const idx = sceneIndexAt(tl.time());
+        const idx = sceneIndexAt(story.t);
         if (idx !== active) {
           active = idx;
           dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));

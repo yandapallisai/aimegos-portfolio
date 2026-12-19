@@ -434,13 +434,14 @@ export const PAGES = {
 
   '/services/event-retreat/': {
     scene: 'ember',
+    storyCard: false, // the story still drives the scene's mood, without the caption
     story: [
       { label: 'Day 1 · Reset', text: 'Step away from operational noise. Forest bathing, magnesium soak, fireside conversations.' },
       { label: 'Day 2 · Ember', text: 'Human-AI collaboration tools, behavioural decision frameworks, courageous leadership.' },
       { label: 'Day 3 · Edge', text: 'Clarify the decisions that matter most, and leave with a clearer direction forward.' },
     ],
     hero: {
-      eyebrow: 'AI Leadership Retreat · Byron Bay · 13-15 May, 2026',
+      eyebrow: 'AI Leadership Retreat · Byron Bay',
       title: 'Ember & Edge Leadership AI Retreat',
       body: 'Three Days. Two Nights. One Power Pause. Leadership Is Changing Faster Than Most Leaders Can Think.',
       buttons: [
@@ -592,7 +593,7 @@ export const PAGES = {
       {
         type: 'cta',
         eyebrow: 'Your final invitation',
-        title: 'Ember & Edge will only be offered twice to the public in 2026.',
+        title: 'Ember & Edge will only be offered twice to the public.',
         body: 'For urgent enquiries contact us at curious@aimegos.com',
         button: { label: 'Save my Spot', to: 'https://aimegos.com/product/event-leadership-ai-retreat-byron/' },
       },

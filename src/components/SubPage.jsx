@@ -114,7 +114,7 @@ export default function SubPage({ page, path, profile }) {
             ))}
           </div>
         </div>
-        <SceneStory steps={page.story} stage={stage} />
+        {page.storyCard !== false && <SceneStory steps={page.story} stage={stage} />}
         <div className="page-hero__cue" aria-hidden="true">
           <span className="hero__cue-line" />
         </div>

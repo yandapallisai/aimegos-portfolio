@@ -5,23 +5,33 @@ import * as THREE from 'three';
 import { SCENES } from './scenes';
 
 // Pointer parallax shared by all hero scenes: the whole scene leans gently.
-function Parallax({ children, pointer, motion }) {
+// A scene can bring its own framing (`view`) with a camera for wide and narrow screens.
+function Parallax({ children, pointer, motion, view }) {
   const g = useRef();
-  const { size } = useThree();
+  const { size, camera } = useThree();
   // On wide screens the scene sits to the right, clear of the headline.
   // On narrow screens it moves up and shrinks, above the text block.
   const wide = size.width > 980;
   const offset = wide ? Math.min(4, (size.width / size.height) * 1.6) : 0;
-  const lift = wide ? 0 : 3.3;
-  const scale = wide ? 1 : 0.72;
+  const lift = wide || view ? 0 : 3.3;
+  const scale = wide || view ? 1 : 0.72;
+  const lean = view ? view.lean : 1;
+  useEffect(() => {
+    if (!view) return;
+    const v = wide ? view.wide : view.narrow;
+    camera.position.set(...v.camera);
+    camera.lookAt(...v.look);
+    camera.fov = v.fov;
+    camera.updateProjectionMatrix();
+  }, [view, wide, camera]);
   useFrame((_, dt) => {
     if (!g.current) return;
     const k = 1 - Math.exp(-dt * 2.5);
-    g.current.rotation.y += (pointer.current.x * 0.22 * motion - g.current.rotation.y) * k;
-    g.current.rotation.x += (-pointer.current.y * 0.12 * motion - g.current.rotation.x) * k;
+    g.current.rotation.y += (pointer.current.x * 0.22 * motion * lean - g.current.rotation.y) * k;
+    g.current.rotation.x += (-pointer.current.y * 0.12 * motion * lean - g.current.rotation.x) * k;
   });
   return (
-    <group position={[offset, lift, 0]} scale={scale}>
+    <group position={[offset || (view ? view.narrow.x : 0), lift, 0]} scale={scale}>
       <group ref={g}>{children}</group>
     </group>
   );
@@ -69,7 +79,7 @@ export default function HeroCanvas({ scene, profile, stage, onStage }) {
       >
         <fog attach="fog" args={['#07080b', 14, 42]} />
         <Suspense fallback={null}>
-          <Parallax pointer={pointer} motion={motion}>
+          <Parallax pointer={pointer} motion={motion} view={Scene.view}>
             <Scene motion={motion} isMobile={profile.isMobile} stage={stage} onStage={onStage} />
           </Parallax>
           {profile.bloom && (

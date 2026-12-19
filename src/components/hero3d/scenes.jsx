@@ -2,6 +2,7 @@ import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { GOLD, GOLD_SOFT, GOLD_DEEP, IVORY, CHARCOAL, glowPointsMaterial, pointsGeometry, onSphere, dustGeometry } from './glow';
+import EmberCamp from './emberCamp';
 
 /* ---------------------------------------------------------------------------
    Seven small hero scenes, one per page, all in the gold-on-charcoal palette.
@@ -700,83 +701,6 @@ function Insights({ motion, isMobile }) {
   );
 }
 
-/* 6. Event Retreat — Byron hinterland hills under the stars, embers rising from the fire. */
-function Ember({ motion, isMobile, stage = 0 }) {
-  const cols = isMobile ? 90 : 140;
-  const rows = isMobile ? 45 : 70;
-  const hills = useMemo(
-    () =>
-      pointsGeometry(cols * rows, (i, o) => {
-        const x = ((i % cols) / (cols - 1) - 0.5) * 26;
-        const z = (Math.floor(i / cols) / (rows - 1)) * -22 + 4;
-        const h = Math.sin(x * 0.35) * 0.9 + Math.sin(z * 0.45 + x * 0.12) * 1.2 + Math.cos(x * 0.18 - z * 0.2) * 1.4;
-        const y = -2.6 + Math.max(0, h) * (0.4 + (-z + 4) / 22);
-        o.p = [x, y, z];
-        o.c = c.copy(GOLD_DEEP).lerp(GOLD, Math.min(1, Math.max(0, (y + 2.6) / 2.2)));
-        o.s = 0.6 + Math.random() * 0.4;
-      }),
-    [cols, rows]
-  );
-  const [, hillMat] = useGlow(hills, { size: 1.15, opacity: 0.85 });
-  const E = isMobile ? 220 : 420;
-  const seeds = useMemo(() => Array.from({ length: E }, () => ({ r: Math.random(), a: Math.random() * Math.PI * 2, sp: 0.4 + Math.random() * 0.8, life: Math.random() })), [E]);
-  const embers = useMemo(
-    () =>
-      pointsGeometry(E, (i, o) => {
-        o.p = [0, -2, 0];
-        o.c = c.copy(GOLD_SOFT).lerp(new THREE.Color('#ff9a3c'), Math.random() * 0.6);
-        o.s = 0.8 + Math.random() * 1.6;
-      }),
-    [E]
-  );
-  const [, emberMat] = useGlow(embers, { size: 1.2, opacity: 1 });
-  const stars = useMemo(
-    () =>
-      pointsGeometry(500, (i, o) => {
-        o.p = [(Math.random() - 0.5) * 50, 3 + Math.random() * 14, -10 - Math.random() * 20];
-        o.c = c.copy(IVORY);
-        o.s = 0.4 + Math.random() * 0.9;
-      }),
-    []
-  );
-  const [, starMat] = useGlow(stars, { size: 1, opacity: 0.7 });
-  const fire = useRef();
-  useFrame((s, dt) => {
-    const t = s.clock.elapsedTime;
-    hillMat.uniforms.uTime.value = t;
-    emberMat.uniforms.uTime.value = t;
-    starMat.uniforms.uTime.value = t;
-    const arr = embers.attributes.position.array;
-    seeds.forEach((sd, i) => {
-      sd.life += dt * sd.sp * 0.25 * motion * [0.45, 1.5, 0.9][stage % 3];
-      if (sd.life > 1) sd.life -= 1;
-      const L = sd.life;
-      const rad = sd.r * 0.5 + L * 1.4;
-      arr[i * 3] = Math.cos(sd.a + L * 3) * rad + Math.sin(t + i) * 0.1;
-      arr[i * 3 + 1] = -1.8 + L * 5;
-      arr[i * 3 + 2] = Math.sin(sd.a + L * 3) * rad * 0.6;
-    });
-    embers.attributes.position.needsUpdate = true;
-    if (fire.current) fire.current.intensity = 18 + Math.sin(t * 9) * 2 + Math.sin(t * 13.7) * 1.5;
-  });
-  return (
-    <group>
-      <points geometry={hills} material={hillMat} />
-      <points geometry={stars} material={starMat} />
-      <points geometry={embers} material={emberMat} />
-      <mesh position={[0, -1.9, 0]}>
-        <sphereGeometry args={[0.35, 24, 24]} />
-        <meshBasicMaterial color={GOLD_SOFT.clone().multiplyScalar(1.6)} toneMapped={false} />
-      </mesh>
-      <pointLight ref={fire} position={[0, -1.4, 0]} color="#ffb257" intensity={18} distance={12} decay={2} />
-      <mesh position={[-3, 0.6, -21]}>
-        <circleGeometry args={[2.6, 48]} />
-        <meshBasicMaterial color={GOLD} transparent opacity={0.22} depthWrite={false} />
-      </mesh>
-    </group>
-  );
-}
-
 /* 7. Learning Labs — building blocks that assemble into a working structure, then reset. */
 function Build({ motion, onStage }) {
   const stageRef = useRef(-1);
@@ -858,7 +782,6 @@ Cognition.camera = [0, 0.5, 11];
 Pathways.camera = [0, 4, 12];
 Scan.camera = [0, 0.8, 11];
 Insights.camera = [0, 0, 9];
-Ember.camera = [0, 0.6, 10];
 Build.camera = [8, 4.5, 13];
 
 Build.drivesStages = true;
@@ -869,6 +792,6 @@ export const SCENES = {
   pathways: Pathways,
   scan: Scan,
   insights: Insights,
-  ember: Ember,
+  ember: EmberCamp, // 6. Event Retreat, see emberCamp.jsx
   build: Build,
 };

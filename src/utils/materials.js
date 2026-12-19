@@ -186,7 +186,10 @@ export function createShaftMaterial(height) {
       uniform float uOpacity; uniform vec3 uColor;
       varying float vY; varying float vFacing;
       void main(){
-        float a = pow(vY, 1.6) * pow(vFacing, 2.5) * smoothstep(0.0, 0.25, vY);
+        // Clamp before pow(): a slightly negative input gives NaN, and a single
+        // NaN pixel turns the whole bloom pass black.
+        float y = clamp(vY, 0.0, 1.0);
+        float a = pow(y, 1.6) * pow(clamp(vFacing, 0.0, 1.0), 2.5) * smoothstep(0.0, 0.25, y);
         gl_FragColor = vec4(uColor, a * uOpacity);
  #include <colorspace_fragment>
 

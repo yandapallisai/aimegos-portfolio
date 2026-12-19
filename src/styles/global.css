@@ -38,8 +38,11 @@ body {
   overflow-x: hidden;
 }
 
+/* Lock the page behind the open mobile menu (phones scroll on <html>). */
+html.menu-open,
 body.menu-open {
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 a {
@@ -231,9 +234,26 @@ main {
   transition: background 0.5s var(--ease), padding 0.5s var(--ease);
 }
 
+/* The blur sits on its own layer: a backdrop-filter on .nav itself would make
+   the fixed mobile menu inside it only as tall as the bar. */
+.nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+
+.nav--solid::before {
+  opacity: 1;
+}
+
 .nav--solid {
   background: rgba(7, 8, 11, 0.82);
-  backdrop-filter: blur(14px);
   padding-top: 14px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--line);
@@ -326,7 +346,7 @@ main {
 
 .story {
   position: relative;
-  height: 760vh;
+  height: 711vh; /* 760vh before the maze flight was shortened */
 }
 
 .story__sticky {
@@ -1063,7 +1083,7 @@ main {
 
 @media (max-width: 640px) {
   .story {
-    height: 700vh;
+    height: 655vh;
   }
   .caption--left,
   .caption--right,
