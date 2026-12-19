@@ -2,9 +2,9 @@
 // (home, About, Services, AI Trust & Readiness Diagnostic and footer).
 
 export const LINKS = {
-  privacy: 'https://aimegos.com/privacy-policy/',
+  privacy: '/privacy-policy/',
   terms: 'https://aimegos.com/legals-terms-conditions-retreats/',
-  cookies: 'https://aimegos.com/cookie-policy/',
+  cookies: '/cookie-policy/',
   linkedin: 'https://www.linkedin.com/company/aimegos/',
   instagram: 'https://www.instagram.com/aimegos/',
   x: 'https://x.com/aimegos_ai',

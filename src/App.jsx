@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { useDeviceProfile } from './hooks/useDeviceProfile';
 import { usePath } from './utils/router';
 import { PAGES } from './content/pages';
@@ -14,6 +15,9 @@ import AboutSection from './components/AboutSection';
 import FaqSection from './components/FaqSection';
 import ContactSection from './components/ContactSection';
 import SubPage from './components/SubPage';
+
+const LegalPage = lazy(() => import('./components/LegalPage'));
+const LEGAL = ['/privacy-policy/', '/cookie-policy/'];
 
 function HomePage({ profile }) {
   return (
@@ -48,12 +52,16 @@ export default function App() {
   const path = usePath();
   const page = PAGES[path];
 
+  let view = <HomePage key="home" profile={profile} />;
+  if (page) view = <SubPage key={path} page={page} path={path} profile={profile} />;
+  if (LEGAL.includes(path)) view = <LegalPage key={path} path={path} />;
+
   return (
     <>
       <div className="grain" aria-hidden="true" />
       <div className="vignette" aria-hidden="true" />
       <Navbar path={path} />
-      {page ? <SubPage key={path} page={page} path={path} profile={profile} /> : <HomePage key="home" profile={profile} />}
+      <Suspense fallback={<main className="subpage" style={{ minHeight: '100vh' }} />}>{view}</Suspense>
     </>
   );
 }

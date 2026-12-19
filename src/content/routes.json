@@ -6,5 +6,7 @@
   { "path": "/services/ai-trust-diagnostic/", "title": "AI Trust and Readiness Diagnostic | AiMegos" },
   { "path": "/services/ai-insights/", "title": "Human-First AI Insights | AiMegos" },
   { "path": "/services/event-retreat/", "title": "AI Leadership Retreat Byron Bay | Ember & Edge | AiMegos" },
-  { "path": "/services/learning-labs/", "title": "AI Training and Learning Labs | Practical AI Workshops | AiMegos" }
+  { "path": "/services/learning-labs/", "title": "AI Training and Learning Labs | Practical AI Workshops | AiMegos" },
+  { "path": "/privacy-policy/", "title": "Privacy Policy | AiMegos" },
+  { "path": "/cookie-policy/", "title": "Cookie Policy | AiMegos" }
 ]

@@ -74,7 +74,7 @@ export default function ContactSection({ content }) {
 
       <footer className="footer">
         <div className="footer__brand">
-          <Logo size={26} />
+          <Logo size={64} />
           <p>{FOOTER.tagline}</p>
           <p className="footer__owned">{FOOTER.owned}</p>
           <p className="footer__note">{FOOTER.inclusion}</p>
@@ -94,12 +94,8 @@ export default function ContactSection({ content }) {
           <a href={LINKS.terms} target="_blank" rel="noopener noreferrer">
             Legals Terms &amp; Conditions
           </a>
-          <a href={LINKS.privacy} target="_blank" rel="noopener noreferrer">
-            Privacy Policy
-          </a>
-          <a href={LINKS.cookies} target="_blank" rel="noopener noreferrer">
-            Cookie Policy
-          </a>
+          <Link to={LINKS.privacy}>Privacy Policy</Link>
+          <Link to={LINKS.cookies}>Cookie Policy</Link>
           <a
             href="#contact"
             onClick={(e) => {
