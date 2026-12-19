@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Logo from './Logo';
 import { scrollToTarget } from '../utils/scroll';
+import Link from './Link';
 import { CONTACT, FOOTER, LINKS } from '../content/siteContent';
 
 const SOCIALS = [
@@ -9,8 +10,9 @@ const SOCIALS = [
   { label: 'X', href: LINKS.x },
 ];
 
-export default function ContactSection() {
+export default function ContactSection({ content }) {
   const [sent, setSent] = useState(false);
+  const C = { ...CONTACT, ...(content || {}) };
 
   const onSubmit = (e) => {
     e.preventDefault();
@@ -22,11 +24,12 @@ export default function ContactSection() {
     <section className="section contact" id="contact">
       <div className="section__inner contact__grid">
         <div data-reveal>
-          <p className="eyebrow">{CONTACT.eyebrow}</p>
-          <h2 className="section__title section__title--md">{CONTACT.title}</h2>
+          <p className="eyebrow">{C.eyebrow}</p>
+          <h2 className="section__title section__title--md">{C.title}</h2>
+          {C.body && <p className="contact__lead">{C.body}</p>}
           <div className="contact__next">
-            <h3>{CONTACT.nextTitle}</h3>
-            <p>{CONTACT.next}</p>
+            <h3>{C.nextTitle}</h3>
+            <p>{C.next}</p>
           </div>
           <div className="socials">
             {SOCIALS.map((s) => (
@@ -41,7 +44,7 @@ export default function ContactSection() {
           {sent ? (
             <div className="contact__thanks" role="status">
               <h3>Thank you.</h3>
-              <p>{CONTACT.next}</p>
+              <p>{C.next}</p>
             </div>
           ) : (
             <>
@@ -62,7 +65,7 @@ export default function ContactSection() {
                 <label htmlFor="message">How can we help?</label>
               </div>
               <button type="submit" className="btn btn--gold">
-                {CONTACT.submit}
+                {C.submit}
               </button>
             </>
           )}
@@ -75,6 +78,16 @@ export default function ContactSection() {
           <p>{FOOTER.tagline}</p>
           <p className="footer__owned">{FOOTER.owned}</p>
           <p className="footer__note">{FOOTER.inclusion}</p>
+        </div>
+        <div className="footer__col">
+          <h4>Explore</h4>
+          <Link to="/about/">About AiMegos</Link>
+          <Link to="/about/hcos-framework/">HCOS Framework</Link>
+          <Link to="/services/">Services</Link>
+          <Link to="/services/ai-trust-diagnostic/">AI Trust Diagnostic</Link>
+          <Link to="/services/ai-insights/">AI Insights</Link>
+          <Link to="/services/event-retreat/">Event Retreat</Link>
+          <Link to="/services/learning-labs/">Learning Labs</Link>
         </div>
         <div className="footer__col">
           <h4>Quick Links</h4>
